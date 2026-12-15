@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="sv">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Logga in eller skapa ett konto hos Westcoast Education."
+    />
+    <title>Mitt konto | Westcoast Education</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <script src="js/courses.js" defer></script>
+    <script src="js/login.js" defer></script>
+  </head>
+
+  <body>
+    <a href="#main-content" class="skip-link">Hoppa till innehållet</a>
+
+    <header>
+      <div class="container">
+        <a href="index.html" class="logo">Westcoast Education</a>
+
+        <nav>
+          <ul>
+            <li><a href="index.html">Hem</a></li>
+            <li><a href="courses.html">Våra kurser</a></li>
+            <li><a href="admin.html">Administration</a></li>
+            <li>
+              <a href="login.html" aria-current="page">Konto</a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container page" id="main-content">
+      <h1>Logga in eller skapa konto</h1>
+
+      <p>
+        Logga in för att boka en kurs eller skapa ett nytt konto
+        om du inte redan har ett.
+      </p>
+
+      <form>
+        <label>
+          E-postadress
+          <input
+            type="email"
+            name="email"
+            autocomplete="username"
+            placeholder="namn@example.com"
+            required
+          />
+        </label>
+
+        <label>
+          Demokod
+          <input
+            type="password"
+            name="pin"
+            autocomplete="current-password"
+            inputmode="numeric"
+            pattern="[0-9]{4}"
+            maxlength="4"
+            placeholder="Fyra siffror"
+            title="Ange en fyrsiffrig kod"
+            required
+          />
+        </label>
+
+        <button type="submit" class="btn" value="login">
+          Logga in
+        </button>
+
+        <button type="submit" class="btn" value="register">
+          Skapa konto
+        </button>
+      </form>
+
+      <p id="message" role="status"></p>
+
+      <button type="button" class="btn" id="logout" hidden>
+        Logga ut
+      </button>
+
+      <p>
+        Detta är en demo. Använd endast påhittade uppgifter
+        eftersom informationen sparas lokalt i webbläsaren.
+      </p>
+    </main>
+
+    <footer>
+      <div class="container">
+        <p>&copy; 2026 Westcoast Education</p>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -84,3 +84,27 @@ const courses = [
       'Utveckla serversidan av webbapplikationer med JavaScript och Node.js.',
   },
 ];
+
+const readList = (key) => {
+  return JSON.parse(localStorage.getItem(key)) || [];
+};
+
+const saveList = (key, list) => {
+  localStorage.setItem(key, JSON.stringify(list));
+};
+
+const addedCourses = readList('wc-courses');
+
+addedCourses.forEach((course) => {
+  courses.push(course);
+});
+
+const currentEmail = localStorage.getItem('wc-email');
+
+const courseId = Number(
+  new URLSearchParams(location.search).get('id')
+);
+
+const selectedCourse = courses.find((course) => {
+  return course.id === courseId;
+});

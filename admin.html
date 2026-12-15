@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="sv">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Administrera kurser och bokningar hos Westcoast Education."
+    />
+    <title>Administration | Westcoast Education</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <script src="js/courses.js" defer></script>
+    <script src="js/admin.js" defer></script>
+  </head>
+
+  <body>
+    <a href="#main-content" class="skip-link">Hoppa till innehållet</a>
+
+    <header>
+      <div class="container">
+        <a href="index.html" class="logo">Westcoast Education</a>
+
+        <nav>
+          <ul>
+            <li><a href="index.html">Hem</a></li>
+            <li><a href="courses.html">Våra kurser</a></li>
+            <li>
+              <a href="admin.html" aria-current="page">Administration</a>
+            </li>
+            <li><a href="login.html">Konto</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container page" id="main-content">
+      <h1>Administration</h1>
+
+      <h2>Bokningar per kurs</h2>
+
+      <label>
+        Välj kurs
+        <select id="course"></select>
+      </label>
+
+      <p id="count" role="status"></p>
+
+      <ul id="customers"></ul>
+
+      <form>
+        <h2>Lägg till en ny kurs</h2>
+
+        <label>
+          Kurstitel
+          <input type="text" name="courseTitle" required />
+        </label>
+
+        <label>
+          Kursnummer
+          <input type="text" name="code" required />
+        </label>
+
+        <label>
+          Antal dagar
+          <input type="number" name="days" min="1" required />
+        </label>
+
+        <label>
+          Kostnad i kronor
+          <input type="number" name="price" min="0" required />
+        </label>
+
+        <label>
+          Kursstart
+          <input type="date" name="start" required />
+        </label>
+
+        <label>
+          Studieform
+          <select name="mode">
+            <option value="both">Klassrum och distans</option>
+            <option value="classroom">Klassrum</option>
+            <option value="remote">Distans</option>
+          </select>
+        </label>
+
+        <label>
+          Kursbild
+          <select name="picture">
+            <option value="hero">Allmän kursbild</option>
+            <option value="html-css">HTML och CSS</option>
+            <option value="javascript">JavaScript</option>
+            <option value="react">React</option>
+            <option value="node">Node.js</option>
+            <option value="sql">SQL</option>
+            <option value="blockchain">Blockkedjeteknik</option>
+          </select>
+        </label>
+
+        <label>
+          Kursbeskrivning
+          <textarea name="description" rows="5" required></textarea>
+        </label>
+
+        <button type="submit" class="btn">Lägg till kurs</button>
+      </form>
+
+      <p id="message" role="status"></p>
+    </main>
+
+    <footer>
+      <div class="container">
+        <p>&copy; 2026 Westcoast Education</p>
+      </div>
+    </footer>
+  </body>
+</html>

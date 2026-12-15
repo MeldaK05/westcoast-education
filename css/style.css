@@ -5,6 +5,7 @@
   --light-blue: #eaf2f4;
   --text-color: #252525;
   --white: #fff;
+  --border-color: #d5e0e5;
 }
 
 * {
@@ -18,6 +19,13 @@ body {
   background-color: var(--background-color);
   color: var(--text-color);
   line-height: 1.6;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1;
 }
 
 .container {
@@ -31,6 +39,11 @@ h2,
 h3 {
   color: var(--primary-color);
   line-height: 1.2;
+}
+
+h1 {
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
 }
 
 h2 {
@@ -56,6 +69,10 @@ section {
   padding: 4rem 0;
 }
 
+[hidden] {
+  display: none;
+}
+
 /* Tillgänglighet */
 
 .skip-link {
@@ -65,6 +82,7 @@ section {
   background-color: var(--primary-color);
   color: var(--white);
   padding: 0.75rem 1rem;
+  z-index: 1;
 }
 
 .skip-link:focus {
@@ -81,12 +99,15 @@ section {
 header {
   background-color: var(--white);
   padding: 1.5rem 0;
+  border-bottom: 1px solid var(--border-color);
 }
 
 header .container {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
 }
 
 .logo {
@@ -94,8 +115,14 @@ header .container {
   font-weight: bold;
 }
 
+.logo:hover {
+  text-decoration: none;
+}
+
 nav ul {
   display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   gap: 2rem;
   list-style: none;
 }
@@ -109,7 +136,7 @@ nav a[aria-current="page"] {
   padding-bottom: 0.3rem;
 }
 
-/* Hero */
+/* Startsida */
 
 .hero {
   background-color: var(--light-blue);
@@ -145,17 +172,27 @@ nav a[aria-current="page"] {
   margin-bottom: 2rem;
 }
 
+.hero .btn {
+  justify-self: start;
+  align-self: start;
+}
+
+/* Knappar */
+
+button {
+  font: inherit;
+  border: none;
+  cursor: pointer;
+}
+
 .btn {
   display: inline-block;
   background-color: var(--primary-color);
   color: var(--white);
   padding: 0.9rem 1.5rem;
   border-radius: 0.3rem;
-}
-
-.hero .btn {
-  justify-self: start;
-  align-self: start;
+  text-align: center;
+  transition: background-color 0.2s;
 }
 
 .btn:hover {
@@ -163,7 +200,15 @@ nav a[aria-current="page"] {
   text-decoration: none;
 }
 
-/* Kurser */
+button[value="register"] {
+  background-color: var(--secondary-color);
+}
+
+button[value="register"]:hover {
+  background-color: var(--primary-color);
+}
+
+/* Kurskort */
 
 .course-list {
   display: grid;
@@ -176,9 +221,15 @@ nav a[aria-current="page"] {
   display: flex;
   flex-direction: column;
   background-color: var(--white);
-  border: 1px solid #e2e5e8;
+  border: 1px solid var(--border-color);
   border-radius: 0.5rem;
   overflow: hidden;
+  overflow-wrap: anywhere;
+  transition: box-shadow 0.2s;
+}
+
+.course-card:hover {
+  box-shadow: 0 4px 14px rgb(0 0 0 / 10%);
 }
 
 .course-card img {
@@ -202,6 +253,170 @@ nav a[aria-current="page"] {
   font-weight: bold;
 }
 
+.course-card a:focus-visible {
+  outline-offset: -4px;
+}
+
+/* Sökning och filtrering */
+
+.course-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+
+.course-filter > div {
+  flex: 1 1 250px;
+  min-width: 0;
+}
+
+#search-result {
+  margin-bottom: 1.5rem;
+  color: var(--primary-color);
+  font-weight: bold;
+}
+
+/* Kursinformation och kontosidor */
+
+.page {
+  max-width: 760px;
+  padding: 4rem 0;
+  overflow-wrap: anywhere;
+}
+
+.page h1 {
+  margin-bottom: 1.5rem;
+}
+
+.page h2 {
+  font-size: 1.6rem;
+  margin-bottom: 1.5rem;
+}
+
+.page p {
+  margin-bottom: 1rem;
+}
+
+.page .btn {
+  margin-bottom: 1rem;
+}
+
+.page > a:not(.btn) {
+  display: block;
+  margin-top: 1.5rem;
+  text-decoration: underline;
+}
+
+#photo {
+  max-height: 380px;
+  object-fit: cover;
+  border-radius: 0.5rem;
+  margin-bottom: 2rem;
+}
+
+#description {
+  font-size: 1.1rem;
+}
+
+#facts {
+  font-weight: bold;
+  color: var(--primary-color);
+}
+
+#modes {
+  margin-bottom: 2rem;
+}
+
+/* Formulär */
+
+form {
+  background-color: var(--white);
+  border: 1px solid var(--border-color);
+  border-radius: 0.5rem;
+  padding: 2rem;
+  margin: 2rem 0;
+}
+
+label {
+  display: block;
+  font-weight: bold;
+  color: var(--primary-color);
+}
+
+input,
+select,
+textarea {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  padding: 0.8rem;
+  margin-top: 0.4rem;
+  margin-bottom: 1.2rem;
+  font: inherit;
+  font-weight: normal;
+  color: var(--text-color);
+  background-color: var(--white);
+  border: 1px solid var(--secondary-color);
+  border-radius: 0.3rem;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: 2px solid var(--secondary-color);
+  outline-offset: 2px;
+}
+
+input[readonly] {
+  background-color: var(--light-blue);
+}
+
+textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+form .btn {
+  margin-right: 0.5rem;
+}
+
+/* Meddelanden */
+
+#message:not(:empty) {
+  background-color: var(--light-blue);
+  color: var(--primary-color);
+  border-left: 4px solid var(--secondary-color);
+  padding: 1rem;
+  margin: 1.5rem 0;
+  font-weight: bold;
+}
+
+/* Administration */
+
+#course {
+  margin-bottom: 1rem;
+}
+
+#count {
+  color: var(--primary-color);
+  font-weight: bold;
+}
+
+#customers {
+  list-style: none;
+  margin-bottom: 2rem;
+}
+
+#customers li {
+  background-color: var(--white);
+  border: 1px solid var(--border-color);
+  border-radius: 0.3rem;
+  padding: 1rem;
+  margin-bottom: 0.75rem;
+  overflow-wrap: anywhere;
+}
+
 /* Om oss */
 
 .about {
@@ -213,7 +428,7 @@ nav a[aria-current="page"] {
   margin-bottom: 1rem;
 }
 
-/* Footer */
+/* Sidfot */
 
 footer {
   background-color: var(--primary-color);
@@ -222,22 +437,43 @@ footer {
   padding: 2rem 0;
 }
 
-/* Mobil och surfplatta */
+/* Surfplatta */
 
-@media (max-width: 768px) {
+@media (max-width: 900px) {
   header .container {
     flex-direction: column;
-    gap: 1rem;
   }
 
   nav ul {
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 1rem;
+    gap: 1.2rem;
   }
 
+  .hero .container {
+    column-gap: 2rem;
+  }
+
+  .hero h1 {
+    font-size: 2.8rem;
+  }
+}
+
+/* Mobil */
+
+@media (max-width: 768px) {
   section {
     padding: 3rem 0;
+  }
+
+  h1 {
+    font-size: 2rem;
+  }
+
+  h2 {
+    font-size: 1.6rem;
+  }
+
+  nav ul {
+    gap: 1rem;
   }
 
   .hero {
@@ -263,11 +499,70 @@ footer {
     font-size: 1rem;
   }
 
-  h2 {
-    font-size: 1.6rem;
+  .course-list {
+    gap: 1.5rem;
   }
 
   .course-card img {
     height: 180px;
+  }
+
+  .course-filter {
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .course-filter > div {
+    flex: auto;
+  }
+
+  .page {
+    padding: 2.5rem 0;
+  }
+
+  form {
+    padding: 1.5rem;
+  }
+
+  form .btn {
+    width: 100%;
+    margin-right: 0;
+  }
+}
+
+/* Mindre mobiler */
+
+@media (max-width: 480px) {
+  .logo {
+    font-size: 1.2rem;
+  }
+
+  nav ul {
+    gap: 0.8rem;
+    font-size: 0.9rem;
+  }
+
+  .hero h1 {
+    font-size: 2rem;
+  }
+
+  .course-list {
+    grid-template-columns: 1fr;
+  }
+
+  form {
+    padding: 1rem;
+  }
+
+  #photo {
+    max-height: 220px;
+  }
+}
+
+/* Minskad rörelse */
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none;
   }
 }

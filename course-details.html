@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="sv">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Läs mer om våra kurser och boka din utbildning hos Westcoast Education."
+    />
+    <title>Kursinformation | Westcoast Education</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <script src="js/courses.js" defer></script>
+    <script src="js/details.js" defer></script>
+  </head>
+
+  <body>
+    <a href="#main-content" class="skip-link">Hoppa till innehållet</a>
+
+    <header>
+      <div class="container">
+        <a href="index.html" class="logo">Westcoast Education</a>
+
+        <nav>
+          <ul>
+            <li><a href="index.html">Hem</a></li>
+            <li><a href="courses.html">Våra kurser</a></li>
+            <li><a href="admin.html">Administration</a></li>
+            <li><a href="login.html">Konto</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container page" id="main-content">
+      <h1>Kursinformation</h1>
+
+      <img id="photo" alt="" hidden />
+
+      <p id="description"></p>
+      <p id="facts"></p>
+      <p id="date"></p>
+      <p id="modes"></p>
+
+      <a id="login" class="btn" hidden>
+        Logga in eller skapa konto för att boka
+      </a>
+
+      <form hidden>
+        <h2>Boka kursen</h2>
+
+        <p>Använd endast påhittade uppgifter i denna demo.</p>
+
+        <label>
+          Studieform
+          <select name="mode" required></select>
+        </label>
+
+        <label>
+          Kundnamn
+          <input type="text" name="customer" required />
+        </label>
+
+        <label>
+          Faktureringsadress
+          <textarea name="address" required></textarea>
+        </label>
+
+        <label>
+          E-postadress
+          <input type="email" name="email" readonly />
+        </label>
+
+        <label>
+          Mobilnummer
+          <input
+            type="tel"
+            name="mobile"
+            placeholder="0701234567"
+            pattern="[+]?[0-9]{7,15}"
+            title="Ange 7–15 siffror utan mellanslag"
+            required
+          />
+        </label>
+
+        <button type="submit" class="btn">Boka kurs</button>
+      </form>
+
+      <p id="message" role="status"></p>
+
+      <a href="courses.html">Tillbaka till alla kurser</a>
+    </main>
+
+    <footer>
+      <div class="container">
+        <p>&copy; 2026 Westcoast Education</p>
+      </div>
+    </footer>
+  </body>
+</html>
