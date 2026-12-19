@@ -46,7 +46,7 @@ const showDetails = (course) => {
       booking.email === currentEmail;
   });
 
-  if (new Date(course.startDate + 'T23:59:59') < new Date()) {
+  if (!isUpcoming(course.startDate)) {
     message.textContent = 'Kursstarten har passerat.';
   } else if (!currentEmail) {
     login.href = `login.html?id=${course.id}`;
@@ -67,6 +67,7 @@ const bookCourse = (event) => {
   }
 
   const fields = form.elements;
+
   const name = fields.customer.value.trim();
   const address = fields.address.value.trim();
 
