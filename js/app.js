@@ -4,11 +4,8 @@ const upcomingCourses = document.querySelector('#upcoming-courses');
 const initApp = () => {
   const popular = courses.filter((course) => course.popular);
 
-  const today = new Date();
-  today.setHours(0, 0, 0, 0);
-
   const upcoming = courses
-    .filter((course) => new Date(course.startDate + 'T00:00:00') >= today)
+    .filter((course) => isUpcoming(course.startDate))
     .sort((a, b) => a.startDate.localeCompare(b.startDate));
 
   displayCourses(popular, popularCourses);

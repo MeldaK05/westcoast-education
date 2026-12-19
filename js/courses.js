@@ -85,6 +85,13 @@ const courses = [
   },
 ];
 
+const isUpcoming = (startDate) => {
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+
+  return new Date(startDate + 'T00:00:00') >= today;
+};
+
 const readList = (key) => {
   return JSON.parse(localStorage.getItem(key)) || [];
 };

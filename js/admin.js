@@ -59,9 +59,7 @@ const addCourse = (event) => {
     return;
   }
 
-  const startDate = new Date(fields.start.value + 'T23:59:59');
-
-  if (startDate < new Date()) {
+  if (!isUpcoming(fields.start.value)) {
     message.textContent = 'Kursstarten får inte ha passerat.';
     return;
   }
